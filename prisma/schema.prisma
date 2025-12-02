@@ -1,0 +1,44 @@
+// Prisma Client
+generator client {
+  provider = "prisma-client-js"
+}
+
+// PostgreSQL DB
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Role Enum
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  USER
+}
+
+// User Model (Only for Admin User Creation)
+model User {
+  id               Int       @id @default(autoincrement())
+//   id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @unique @db.VarChar(50)
+  name             String?   @db.VarChar(100)
+  email            String?   @unique @db.VarChar(100)
+  phone            String?   @db.VarChar(20)
+  password         String    @db.VarChar(255)
+  role             Role      @default(USER)
+  department       String    @db.VarChar(100)
+  isFirstLogin     Boolean   @default(true)
+  profileCompleted Boolean   @default(false)
+  isActive         Boolean   @default(true)
+  createdBy        Int?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  // Optional self-relation for admin tracking
+  creator          User?     @relation("UserCreator", fields: [createdBy], references: [id], onDelete: SetNull)
+  createdUsers     User[]    @relation("UserCreator")
+
+  @@map("users")
+  @@index([email])
+  @@index([userId])
+}
