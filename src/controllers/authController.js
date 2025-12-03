@@ -9,8 +9,6 @@ const generateToken = (id) => {
   });
 };
 
-
-
 const adminLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -59,7 +57,14 @@ const adminLogin = async (req, res) => {
       });
     }
 
-    if (admin.role !== "ADMIN") {
+    // if (admin.role !== "ADMIN") {
+    //   return res.status(403).json({
+    //     success: false,
+    //     message: "Access denied. Admin credentials required.",
+    //   });
+    // }
+
+    if (!["ADMIN", "SUPER_ADMIN"].includes(admin.role)) {
       return res.status(403).json({
         success: false,
         message: "Access denied. Admin credentials required.",
@@ -223,7 +228,8 @@ const changePassword = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Password changed successfully",
+      // message: "Password changed successfully",
+      message: `${user.role} password changed successfully`,
     });
   } catch (error) {
     console.error("Change password error:", error);
