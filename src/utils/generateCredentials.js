@@ -1,6 +1,5 @@
 // utils/generateCredentials.js
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const prisma = require("../../prisma/client");
 
 const generateUserId = async () => {
   // 1. Get the last created user

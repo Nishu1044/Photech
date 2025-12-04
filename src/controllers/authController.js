@@ -24,25 +24,28 @@ const adminLogin = async (req, res) => {
       where: { email },
     });
 
+    // if (!admin && email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD){
     if (
       !admin &&
-      email === process.env.ADMIN_EMAIL &&
-      password === process.env.ADMIN_PASSWORD
+      email === process.env.SUPER_ADMIN_EMAIL &&
+      password === process.env.SUPER_ADMIN_PASSWORD
     ) {
       const salt = await bcrypt.genSalt(10);
       const hashedPassword = await bcrypt.hash(
-        process.env.ADMIN_PASSWORD,
+        process.env.SUPER_ADMIN_PASSWORD,
         salt,
       );
 
       admin = await prisma.user.create({
         data: {
-          userId: "ADMIN001",
-          name: "System Admin",
-          email: process.env.ADMIN_EMAIL,
+          userId: "SUPER001",
+          name: "Super Admin",
+          // email: process.env.ADMIN_EMAIL,
+          email: process.env.SUPER_ADMIN_EMAIL,
           phone: "0000000000",
           password: hashedPassword,
-          role: "ADMIN",
+          // role: "ADMIN",
+          role: "SUPER_ADMIN", // IMPORTANT CHANGE
           department: "Administration",
           isFirstLogin: false,
           profileCompleted: true,

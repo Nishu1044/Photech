@@ -1,7 +1,7 @@
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../prisma/client"); // <-- use the centralized PrismaClient
+
 const bcrypt = require("bcryptjs");
-require('dotenv').config(); // Load environment variables
+require("dotenv").config();
 
 const { SUPER_ADMIN_EMAIL, SUPER_ADMIN_PASSWORD } = process.env;
 
@@ -14,8 +14,10 @@ const generatePasswordHash = async (password) => {
 async function main() {
   console.log("Seeding database...");
 
-  // ✅ Create Super Admin only
-  let superAdmin = await prisma.user.findUnique({ where: { email: SUPER_ADMIN_EMAIL } });
+  // Create Super Admin only
+  let superAdmin = await prisma.user.findUnique({
+    where: { email: SUPER_ADMIN_EMAIL },
+  });
 
   if (!superAdmin) {
     const hashedPassword = await generatePasswordHash(SUPER_ADMIN_PASSWORD);
@@ -33,12 +35,10 @@ async function main() {
         profileCompleted: true,
       },
     });
-
-    console.log("✅ Super Admin created:", superAdmin.email);
+    console.log("Super Admin created:", superAdmin.email);
   } else {
-    console.log("ℹ️ Super Admin already exists:", superAdmin.email);
+    console.log("Super Admin already exists:", superAdmin.email);
   }
-
   console.log("Seeding complete!");
 }
 

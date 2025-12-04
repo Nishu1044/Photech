@@ -28,7 +28,7 @@ app.use("/api/admin", adminRoutes); // Admin/User routes (protected)
 // Test route
 app.get("/", (req, res) => {
   res.json({
-    message: "🚀 CRM API is running!",
+    message: "CRM API is running!",
     version: "1.0.0",
     status: "success",
     endpoints: {
