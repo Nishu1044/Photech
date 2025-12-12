@@ -52,6 +52,7 @@ const createSuperAdmin = async (req, res) => {
   }
 };
 
+
 const createUser = async (req, res) => {
   try {
     const { name, email, phone, department ,role} = req.body;
